@@ -19,6 +19,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1213);--ink:light-dark(#22292c,#eef2f3);--grey:light-dark(#6b7477,#9aa3a6);--line:light-dark(#e1e6e8,#283033);--soft:light-dark(#f0f8fb,#15202a);--brand:#00a3d2;--brandtx:light-dark(#00789b,#3cc3ea)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
 .num{font-family:Archivo,"Pretendard Variable",sans-serif;font-stretch:112%;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
@@ -104,9 +105,20 @@ details.priv summary{cursor:pointer}
 .ok p{margin:6px 0 0;color:var(--grey)}
 .note{font-size:13px;color:var(--grey);margin:14px 0 0}
 .state{padding:40px 0;color:var(--grey)}
+.past{background:var(--soft);border-top:1px solid var(--line)}
+.past h2{font-size:clamp(26px,3vw,34px);letter-spacing:-.02em;margin:0 0 6px;line-height:1.1}
+.past .sub{color:var(--grey);margin:0 0 20px}
+.plist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.plist li{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:2px 20px;padding:16px 0;border-top:1px solid var(--line)}
+.plist .d{font-size:22px;color:var(--grey);line-height:1.2}
+.plist .y{display:block;font-size:13px;color:var(--grey);margin-top:2px;white-space:nowrap}
+.plist .pt{font-weight:700;line-height:1.4}
+.plist .pd{color:var(--grey);font-size:14px;margin:2px 0 0}
+.more{margin-top:20px;max-width:320px}
 footer.band{border-top:1px solid var(--line);color:var(--grey);font-size:14px;padding-top:22px;padding-bottom:40px}
 @media(prefers-reduced-motion:reduce){.tag.last::before{animation:none}.row{transition:none}}
 @media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr);gap:28px}.panel{position:static}.top{grid-template-columns:auto minmax(0,1fr)}.facts{grid-column:1/-1}}
+@media(max-width:900px){.plist{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.row{grid-template-columns:minmax(0,1fr);padding:18px 0}.date{grid-row:auto;display:flex;align-items:baseline;gap:10px}.date .d{font-size:34px}.date .w{margin:0}.row[aria-pressed=true]::before{left:-12px}.facts{grid-template-columns:repeat(2,max-content)}.top{grid-template-columns:minmax(0,1fr)}.logo{width:104px}.two{grid-template-columns:minmax(0,1fr)}.bd{padding:18px}}
 </style>
 </head>
@@ -122,7 +134,7 @@ footer.band{border-top:1px solid var(--line);color:var(--grey);font-size:14px;pa
       <dl class="facts">
         <div><dt>언제</dt><dd>매주 목 19:30</dd></div>
         <div><dt>어디서</dt><dd>위민 회의실</dd></div>
-        <div><dt>정원</dt><dd>회차별 최대 10명</dd></div>
+        <div><dt>정원</dt><dd>회차별 10명</dd></div>
       </dl>
     </div>
     <p class="demo" id="demo" hidden><b>미리보기</b> · 날짜, 주제, 모집 상태는 예시예요. 여기서 신청해도 저장되지 않아요.</p>
@@ -138,8 +150,17 @@ footer.band{border-top:1px solid var(--line);color:var(--grey);font-size:14px;pa
   </div>
 </main>
 
+<section class="band past" id="pastWrap" hidden aria-labelledby="pastH">
+  <div class="wrap">
+    <h2 id="pastH">지난 세미나</h2>
+    <p class="sub">지금까지 이런 주제로 함께했어요. 지난 회차는 신청할 수 없어요.</p>
+    <ol class="plist" id="past"></ol>
+    <button type="button" class="btn ghost more" id="more" hidden></button>
+  </div>
+</section>
+
 <footer class="band">
-  <div class="wrap">2026-2027 Labor Law Firm WeMean. All rights reserved.ㅣ문의: 김다솔 대표 노무사 <a href="tel:010-3935-1492" style="color:inherit;white-space:nowrap">010-3935-1492</a></div>
+  <div class="wrap">문의: 김다솔 대표 노무사 <a href="tel:010-3935-1492" style="color:inherit;white-space:nowrap">010-3935-1492</a></div>
 </footer>
 
 <script>
@@ -163,6 +184,9 @@ const SAMPLE = [
   {id:'s1', start:'2027-01-07T19:30:00+09:00', end:'2027-01-07T21:00:00+09:00', title:'2027년 달라지는 노동법, 인사팀이 먼저 챙길 것', desc:'개정 사항을 실무 체크리스트로 정리하고, 사내 공지 문안까지 함께 만들어 봅니다.', status:'full'},
   {id:'s2', start:'2027-01-14T19:30:00+09:00', end:'2027-01-14T21:00:00+09:00', title:'공고부터 오퍼까지, 지원자 경험 다시 설계하기', desc:'지원자가 이탈하는 지점을 찾아내고 단계별로 손볼 것을 정리합니다.', status:'last'},
   {id:'s3', start:'2027-01-21T19:30:00+09:00', end:'2027-01-21T21:00:00+09:00', title:'평가 시즌 이후, 보상 이야기를 잘 꺼내는 법', desc:'결과 통보 면담의 구조와 자주 나오는 질문에 대한 답을 연습합니다.', status:'open'},
+  {id:'p1', start:'2026-12-03T19:30:00+09:00', end:'2026-12-03T21:00:00+09:00', title:'연말 인사평가, 이의 제기까지 대비하는 법', desc:'평가 결과 통보부터 이의 신청 대응까지 실제 사례로 짚었습니다.', status:'past'},
+  {id:'p2', start:'2026-11-26T19:30:00+09:00', end:'2026-11-26T21:00:00+09:00', title:'직장 내 괴롭힘 신고, 첫 48시간', desc:'신고 접수 직후 인사팀이 해야 할 일과 하지 말아야 할 일을 정리했습니다.', status:'past'},
+  {id:'p3', start:'2026-11-19T19:30:00+09:00', end:'2026-11-19T21:00:00+09:00', title:'포괄임금제 점검, 우리 회사는 괜찮을까', desc:'계약서와 실제 근무 형태를 맞춰 보는 점검표를 함께 썼습니다.', status:'past'},
   {id:'s4', start:'2027-01-28T19:30:00+09:00', end:'2027-01-28T21:00:00+09:00', title:'조용한 퇴사를 막는 1on1 대화 설계', desc:'리더가 바로 쓸 수 있는 1on1 질문 세트와 운영 리듬을 함께 만듭니다.', status:'open'}
 ];
 const api = live ? {
@@ -178,7 +202,8 @@ const api = live ? {
 };
 
 /* ---------- state ---------- */
-let sessions = [], selId = null, view = 'empty', lastApplied = null;
+let sessions = [], past = [], showAllPast = false, selId = null, view = 'empty', lastApplied = null;
+const PAST_FIRST = 6;
 const $list = document.getElementById('list'), $panel = document.getElementById('panel');
 if (!live) document.getElementById('demo').hidden = false;
 
@@ -224,7 +249,7 @@ function renderPanel(){
     return;
   }
   if (!s) {
-    $panel.innerHTML = `<div class="empty"><div class="num">←</div><p>세미나 리스트에서 듣고 싶은 주제를 골라주세요. 신청 양식이 여기에 열려요.</p></div>`;
+    $panel.innerHTML = `<div class="empty"><div class="num">←</div><p>왼쪽 일정에서 듣고 싶은 주제를 골라주세요. 신청 양식이 여기에 열려요.</p></div>`;
     return;
   }
   if (status(s) === 'full' || view === 'full') {
@@ -258,6 +283,22 @@ function renderPanel(){
     ph.value = d.length < 4 ? d : d.length < 8 ? `${d.slice(0,3)}-${d.slice(3)}` : `${d.slice(0,3)}-${d.slice(3, d.length - 4)}-${d.slice(-4)}`;
   });
 }
+
+function renderPast(){
+  const wrap = document.getElementById('pastWrap'), more = document.getElementById('more');
+  wrap.hidden = !past.length;
+  if (!past.length) return;
+  const shown = showAllPast ? past : past.slice(0, PAST_FIRST);
+  document.getElementById('past').innerHTML = shown.map(s => {
+    const d = new Date(s.start), y = new Intl.DateTimeFormat('ko-KR', {timeZone:TZ, year:'numeric'}).format(d), p = parts(s.start);
+    return `<li><span><span class="d num">${esc(p.md)}</span><span class="y">${esc(y)} ${esc(p.wd)}</span></span>
+      <span><span class="pt">${esc(s.title)}</span>${s.desc ? `<p class="pd">${esc(s.desc)}</p>` : ''}</span></li>`;
+  }).join('');
+  more.hidden = past.length <= PAST_FIRST;
+  more.textContent = showAllPast ? '접기' : `지난 세미나 모두 보기 (${past.length}회)`;
+}
+document.getElementById('more').addEventListener('click', () => { showAllPast = !showAllPast; renderPast(); });
+const splitList = list => { list = list || []; past = list.filter(x => x.status === 'past'); return list.filter(x => x.status !== 'past'); };
 
 function render(){ renderList(); renderPanel(); }
 
@@ -295,7 +336,7 @@ $panel.addEventListener('submit', async e => {
   const go = document.getElementById('f-go'); go.disabled = true; go.textContent = '자리 확인 중…';
   try {
     const r = await api.apply(payload);
-    if (r.sessions) sessions = r.sessions;
+    if (r.sessions) sessions = r.sessions.filter(x => x.status !== 'past');
     if (r.ok) {
       lastApplied = {s: sessions.find(x => x.id === payload.sessionId), name: payload.name, company: payload.company};
       view = 'done'; render();
@@ -312,7 +353,7 @@ $panel.addEventListener('submit', async e => {
 });
 
 let timer = setTimeout(() => { $list.innerHTML = '<li class="state">일정을 불러오는 데 시간이 걸리고 있어요. 잠시 후 새로고침해 주세요.</li>'; }, 10000);
-api.list().then(list => { clearTimeout(timer); sessions = list || []; render(); })
+api.list().then(list => { clearTimeout(timer); sessions = splitList(list); render(); renderPast(); })
   .catch(() => { clearTimeout(timer); $list.innerHTML = '<li class="state">일정을 불러오지 못했어요. 잠시 후 새로고침해 주세요.</li>'; renderPanel(); });
 renderPanel();
 }
