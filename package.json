@@ -1,0 +1,6 @@
+{
+  "name": "wemean-hr-seminar",
+  "private": true,
+  "description": "노무법인 위민 HR 이브닝 세미나 신청 페이지",
+  "engines": { "node": ">=18" }
+}
