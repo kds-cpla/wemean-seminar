@@ -153,14 +153,14 @@ footer.band{border-top:1px solid var(--line);color:var(--grey);font-size:14px;pa
 <section class="band past" id="pastWrap" hidden aria-labelledby="pastH">
   <div class="wrap">
     <h2 id="pastH">지난 세미나</h2>
-    <p class="sub">지금까지 이런 주제로 함께했어요. 지난 회차는 신청할 수 없어요.</p>
+    <p class="sub">지금까지 이런 주제로 함께했어요.</p>
     <ol class="plist" id="past"></ol>
     <button type="button" class="btn ghost more" id="more" hidden></button>
   </div>
 </section>
 
 <footer class="band">
-  <div class="wrap">문의: 김다솔 대표 노무사 <a href="tel:010-3935-1492" style="color:inherit;white-space:nowrap">010-3935-1492</a></div>
+  <div class="wrap">2026-2027 Labor Law Firm WeMean. All rights reserved.ㅣ문의: 김다솔 대표 노무사 <a href="tel:010-3935-1492" style="color:inherit;white-space:nowrap">010-3935-1492</a></div>
 </footer>
 
 <script>
@@ -249,7 +249,7 @@ function renderPanel(){
     return;
   }
   if (!s) {
-    $panel.innerHTML = `<div class="empty"><div class="num">←</div><p>왼쪽 일정에서 듣고 싶은 주제를 골라주세요. 신청 양식이 여기에 열려요.</p></div>`;
+    $panel.innerHTML = `<div class="empty"><div class="num">←</div><p>세미나 리스트에서 듣고 싶은 주제를 골라주시면 신청 양식이 열려요.</p></div>`;
     return;
   }
   if (status(s) === 'full' || view === 'full') {
